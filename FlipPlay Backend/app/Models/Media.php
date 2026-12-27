@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Media extends Model
 {
-    protected $table = 'media';
+    use HasFactory;
 
     protected $fillable = [
         'title',
@@ -15,12 +16,16 @@ class Media extends Model
         'rating',
         'episodes',
         'studio',
+        'cover_path',
     ];
 
-    protected $casts = [
-        'rating' => 'float',
-        'episodes' => 'integer',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'rating' => 'float',
+            'episodes' => 'integer',
+        ];
+    }
 
     public function users()
     {

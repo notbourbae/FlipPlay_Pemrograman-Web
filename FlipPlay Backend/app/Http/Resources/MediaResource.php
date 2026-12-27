@@ -7,11 +7,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class MediaResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
         return [
@@ -22,6 +17,8 @@ class MediaResource extends JsonResource
             'rating' => $this->rating,
             'episodes' => $this->episodes,
             'studio' => $this->studio,
+            'cover_path' => $this->cover_path,
+            'cover_url' => $this->cover_path ? asset('storage/' . $this->cover_path) : null,
             'collected_by' => UserResource::collection($this->whenLoaded('users')),
         ];
     }

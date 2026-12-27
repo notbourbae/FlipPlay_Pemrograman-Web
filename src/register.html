@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/jakarta.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="output.css" />
+    <link rel="stylesheet" href="flip.css" />
+    <title>Daftar | FlipPlay</title>
+  </head>
+  <body class="account">
+    <header>
+      <nav>
+        <a href="index.html" class="brand"><i></i>Flip<span>Play</span></a
+        ><a href="index.html#explore"><i class="ico back"></i>Katalog</a>
+      </nav>
+    </header>
+    <main>
+      <div class="art">
+        <picture
+          ><source media="(max-width:740px)" srcset="hero-mobile.webp" />
+          <img
+            src="hero.webp"
+            width="1296"
+            height="864"
+            alt=""
+            fetchpriority="high"
+        /></picture>
+      </div>
+      <section>
+        <h1>Buat akun<br />FlipPlay.</h1>
+        <p>Daftar dengan nama dan alamat email kamu.</p>
+        <form id="register-form">
+          <label for="name">Nama</label
+          ><input
+            id="name"
+            autocomplete="name"
+            required
+            placeholder="Nama kamu"
+            aria-describedby="error-name"
+          /><small id="error-name"></small> <label for="email">Email</label
+          ><input
+            id="email"
+            autocomplete="email"
+            type="email"
+            required
+            placeholder="nama@contoh.com"
+            aria-describedby="error-email"
+          /><small id="error-email"></small>
+          <label for="password">Kata sandi</label>
+          <div class="pass">
+            <input
+              id="password"
+              autocomplete="new-password"
+              type="password"
+              required
+              minlength="6"
+              placeholder="Minimal 6 karakter"
+              aria-describedby="error-password"
+            />
+            <button
+              type="button"
+              id="reveal"
+              aria-label="Tampilkan kata sandi"
+              aria-pressed="false"
+            >
+              <i class="ico eye"></i>
+            </button>
+          </div>
+          <small id="error-password"></small>
+          <p id="auth-message" role="status"></p>
+          <button class="mint" id="auth-submit">Daftar</button>
+        </form>
+        <footer>Sudah punya akun? <a href="login.html">Masuk</a></footer>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

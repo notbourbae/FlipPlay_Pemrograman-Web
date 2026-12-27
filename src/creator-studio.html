@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/jakarta.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="output.css" />
+    <link rel="stylesheet" href="flip.css" />
+    <title>Creator Studio | FlipPlay</title>
+  </head>
+  <body class="studio">
+    <div id="guard-loading">
+      <p id="guard-message" role="status">Memeriksa akses…</p>
+      <a href="index.html">Kembali ke beranda</a>
+    </div>
+    <div id="creator-content" hidden>
+      <header></header>
+      <main class="wrap">
+        <div class="line intro">
+          <div>
+            <h1>Creator Studio</h1>
+            <p>Kelola judul dan sampul yang tampil di katalog.</p>
+          </div>
+          <button id="add" class="mint">
+            <i class="ico plus"></i>Tambah konten
+          </button>
+        </div>
+        <dl id="stats"></dl>
+        <section id="library">
+          <div class="line">
+            <h2>Daftar konten</h2>
+            <div class="filters">
+              <label class="field"
+                >Cari judul<input
+                  type="search"
+                  id="find"
+                  placeholder="Judul konten"
+              /></label>
+              <label class="field"
+                >Jenis<select id="category">
+                  <option value="">Semua jenis</option>
+                </select></label
+              >
+              <button
+                type="button"
+                id="refresh-media"
+                class="square"
+                disabled
+                aria-label="Muat ulang"
+              >
+                <i class="ico refresh"></i>
+              </button>
+            </div>
+          </div>
+          <p id="media-status" role="status"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Sampul</th>
+                <th>Judul</th>
+                <th>Jenis</th>
+                <th>Genre</th>
+                <th>Rating (%)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="creator-media-list"></tbody>
+          </table>
+        </section>
+        <dialog id="editor" aria-labelledby="form-heading">
+          <div class="line">
+            <h2 id="form-heading">Tambah konten</h2>
+            <button id="close-editor">Tutup</button>
+          </div>
+          <form id="media-form" enctype="multipart/form-data">
+            <input type="hidden" id="media-id" />
+            <div class="edit-grid">
+              <label
+                >Judul<input id="title" required /><small
+                  id="error-title"
+                ></small
+              ></label>
+              <label
+                >Jenis<input
+                  id="type"
+                  list="formats"
+                  required
+                  placeholder="Pilih atau ketik jenis" /><small
+                  id="error-type"
+                ></small
+              ></label>
+              <datalist id="formats">
+                <option>Anime</option>
+                <option>Drama</option>
+                <option>Manga</option>
+                <option>Novel</option>
+              </datalist>
+              <label
+                >Genre<input id="genre" required /><small
+                  id="error-genre"
+                ></small
+              ></label>
+              <label
+                >Studio (opsional)<input id="studio" maxlength="150" /><small
+                  id="error-studio"
+                ></small
+              ></label>
+              <label
+                >Rating (%)<input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  id="rating"
+                  required /><small id="error-rating"></small
+              ></label>
+              <label
+                >Episode (opsional)<input
+                  type="number"
+                  id="episodes"
+                  min="1" /><small id="error-episodes"></small
+              ></label>
+            </div>
+            <label id="drop" for="cover_path"
+              ><img
+                id="thumb"
+                width="66"
+                height="88"
+                alt="Pratinjau sampul"
+                hidden />
+              <span
+                ><i class="ico upload"></i> Tarik sampul atau pilih berkas<small
+                  >JPG, PNG, WebP hingga 10 MB. Kosongkan untuk mempertahankan
+                  sampul lama.</small
+                >
+                <input
+                  type="file"
+                  id="cover_path"
+                  accept=".jpg,.jpeg,.png,.webp" /></span
+            ></label>
+            <small id="error-cover_path"></small>
+            <p id="media-message" role="status"></p>
+            <button class="mint" id="media-submit" disabled>
+              Simpan konten
+            </button>
+            <button id="cancel-edit" type="button" hidden>
+              Batalkan perubahan
+            </button>
+          </form>
+        </dialog>
+        <dialog id="remove" aria-labelledby="remove-title">
+          <h2 id="remove-title">Hapus konten?</h2>
+          <p id="warning"></p>
+          <form method="dialog">
+            <button class="secondary" value="cancel" autofocus>Batal</button
+            ><button class="danger" value="delete">Hapus</button>
+          </form>
+        </dialog>
+      </main>
+      <footer class="wrap"><a href="index.html">Kembali ke katalog</a></footer>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/creator.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

@@ -10,36 +10,60 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Brillian Daniar',
-            'email' => 'brilliandaniarkautama@webmail.umm.ac.id',
-        ]);
+        
+        
+        
 
-        Media::create([
-            'title' => 'Attack on Titan',
-            'type' => 'Anime',
-            'genre' => 'Action/Fantasy',
-            'rating' => 92.5,
-            'episodes' => 87,
-            'studio' => 'MAPPA',
-        ]);
+        $creator = User::updateOrCreate(
+            ['email' => 'creator@gmail.com'],
+            [
+                'name' => 'creator',
+                'password' => 'Creator',
+            ]
+        );
 
-        Media::create([
-            'title' => "Frieren: Beyond Journey's End",
-            'type' => 'Anime',
-            'genre' => 'Adventure/Drama',
-            'rating' => 95.0,
-            'episodes' => 28,
-            'studio' => 'Madhouse',
-        ]);
+        $creator->role = 'creator';
+        $creator->save();
 
-        Media::create([
-            'title' => 'Vincenzo',
-            'type' => 'Drama',
-            'genre' => 'Crime/Drama',
-            'rating' => 88.0,
-            'episodes' => 20,
-            'studio' => 'Studio Dragon',
-        ]);
+        
+        
+        
+
+        $user = User::updateOrCreate(
+            ['email' => 'Brillian@gmail.com'],
+            [
+                'name' => 'Brillian',
+                'password' => 'Brillian',
+            ]
+        );
+
+        $user->role = 'user';
+        $user->save();
+
+        
+        
+        
+
+        Media::firstOrCreate(
+            ['title' => 'Attack on Titan'],
+            [
+                'type' => 'Anime',
+                'genre' => 'Action/Fantasy',
+                'rating' => 92.5,
+                'episodes' => 87,
+                'studio' => 'MAPPA',
+            ]
+        );
+
+        Media::firstOrCreate(
+            ['title' => "Frieren: Beyond Journey's End"],
+            [
+                'type' => 'Anime',
+                'genre' => 'Adventure/Drama',
+                'rating' => 95.0,
+                'episodes' => 28,
+                'studio' => 'Madhouse',
+            ]
+        );
     }
 }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/jakarta.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="output.css" />
+    <link rel="stylesheet" href="flip.css" />
+    <title>FlipPlay | Pratinjau katalog</title>
+  </head>
+  <body id="home" data-demo>
+    <header></header>
+    <main class="wrap">
+      <section class="hero">
+        <picture
+          ><source media="(max-width:740px)" srcset="hero-mobile.webp" />
+          <img
+            src="hero.webp"
+            alt=""
+            width="1296"
+            height="864"
+            fetchpriority="high"
+        /></picture>
+        <div>
+          <h1>Temukan cerita<br /><em>favoritmu.</em></h1>
+          <p>
+            Anime, drama, manga, dan novel.<br />Pilih cerita yang ingin kamu
+            ikuti.
+          </p>
+          <a class="mint" href="#explore"
+            >Jelajahi katalog <i class="ico down"></i
+          ></a>
+        </div>
+      </section>
+      <section id="explore">
+        <div class="line">
+          <h2>Katalog <small id="demo-note" hidden>Data contoh</small></h2>
+          <div class="filters">
+            <label class="field"
+              >Cari judul<input
+                type="search"
+                id="searchAnime"
+                placeholder="Nama film atau buku"
+            /></label>
+            <label class="field"
+              >Filter<select id="mood">
+                <option value="all">Semua konten</option>
+                <option value="high-energy">Rating &gt; 80%</option>
+                <option value="binge">Episode &gt; 12</option>
+              </select></label
+            >
+            <button
+              id="catalog-refresh"
+              class="square"
+              title="Muat ulang"
+              aria-label="Muat ulang"
+            >
+              <i class="ico refresh"></i>
+            </button>
+          </div>
+        </div>
+        <div class="types">
+          <button id="semua" aria-pressed="true">Semua</button
+          ><button id="anime" aria-pressed="false">Anime</button
+          ><button id="drama" aria-pressed="false">Drama</button
+          ><button id="manga" aria-pressed="false">Manga</button
+          ><button id="novel" aria-pressed="false">Novel</button>
+        </div>
+        <div id="catalog-status" role="status"></div>
+        <div id="animeContainer"></div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap contact-layout">
+        <div>
+          <h2>Hubungi FlipPlay</h2>
+          <p>Ada masalah dengan katalog atau ingin mengusulkan judul?</p>
+          <a href="mailto:brilliandaniarkautama@webmail.umm.ac.id"
+            ><i class="ico mail"></i
+            ><span>brilliandaniarkautama@webmail.umm.ac.id</span></a
+          >
+        </div>
+        <form id="contact-form" aria-label="Formulir kontak">
+          <label
+            >Nama<input
+              id="contact-name"
+              autocomplete="name"
+              placeholder="Nama kamu"
+              maxlength="80"
+              required
+          /></label>
+          <label
+            >Email<input
+              id="contact-email"
+              type="email"
+              autocomplete="email"
+              placeholder="nama@contoh.com"
+              required
+          /></label>
+          <label
+            >Subjek<input
+              id="contact-subject"
+              placeholder="Topik pesan"
+              maxlength="120"
+              required
+          /></label>
+          <label
+            >Pesan<textarea
+              id="contact-message"
+              rows="4"
+              placeholder="Tulis pesanmu di sini…"
+              required
+            ></textarea>
+          </label>
+          <p id="contact-help">
+            Periksa draf dan tekan Kirim di aplikasi email kamu.
+          </p>
+          <div class="contact-actions">
+            <button class="mint" type="submit" aria-describedby="contact-help">
+              <i class="ico mail"></i>Buka draf email
+            </button>
+            <button type="button" class="secondary" id="copy-contact">
+              Salin pesan
+            </button>
+          </div>
+          <p id="contact-result" role="status"></p>
+        </form>
+        <script src="js/contact.js"></script>
+      </div>
+    </footer>
+    <dialog id="media-detail" aria-labelledby="detail-title">
+      <div id="detail-cover"></div>
+      <div class="detailbody">
+        <h2 id="detail-title"></h2>
+        <dl id="detail-info"></dl>
+        <form method="dialog"><button class="mint">Tutup</button></form>
+      </div>
+    </dialog>
+    <script src="js/shell.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>
